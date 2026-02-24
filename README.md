@@ -1,99 +1,98 @@
 <div align="center">
   <img src="SamRize_Logo.png" alt="SamRize Logo" width="200">
   <h1>Samsung Review Summarizer</h1>
-  <p><i>Sistem Ringkasan Review Handphone Samsung Menggunakan Unsupervised Machine Learning (Topic Modelling)</i></p>
+  <p><i>Samsung Phone Review Summary System Using Unsupervised Machine Learning (Topic Modelling)</i></p>
 </div>
 
 ---
 
 ## 📌 Program Description
-**Samsung Review Summarizer (SamRize)** adalah sistem yang dirancang untuk merangkum **strength** dan **weakness** dari produk handphone Samsung berdasarkan ulasan pengguna di Amazon. Sistem ini memanfaatkan pendekatan **Natural Language Processing (NLP)** dengan **FASTopic** sebagai metode **Unsupervised Topic Modelling** untuk mengekstrak topik utama dari teks ulasan tanpa proses pelabelan data.
+**Samsung Review Summarizer (SamRize)** is a system designed to summarize the **strengths** and **weaknesses** of Samsung mobile phone products based on user reviews on Amazon. This system utilizes a **Natural Language Processing (NLP)** approach with **FASTopic** as an **Unsupervised Topic Modelling** method to extract main topics from review texts without the data labeling process.
 
 ---
 
 ## 📖 Problem Background
-Produk handphone Samsung memiliki jumlah ulasan yang sangat besar di platform e-commerce seperti Amazon. Ulasan tersebut mengandung banyak informasi berharga terkait pengalaman pengguna, namun disajikan dalam bentuk teks panjang dan tidak terstruktur. Hal ini membuat calon pembeli maupun pihak bisnis kesulitan untuk memahami pola kelebihan dan kelemahan utama dari suatu produk secara cepat.
+Samsung mobile phone products have a very large number of reviews on e-commerce platforms like Amazon. These reviews contain a lot of valuable information related to user experiences, but they are presented in the form of long and unstructured text. This makes it difficult for potential buyers and businesses to quickly understand the main strengths and weaknesses of a product.
 
-Membaca satu per satu ulasan membutuhkan waktu yang lama dan tidak efisien. Oleh karena itu, diperlukan sebuah sistem yang mampu merangkum opini pengguna secara otomatis dengan cara mengekstrak topik-topik utama yang sering dibahas dalam ulasan.
+Reading each review one by one takes a long time and is inefficient. Therefore, a system is needed that can automatically summarize user opinions by extracting the main topics frequently discussed in the reviews.
 
 ---
 
 ## 🎯 Project Objective
-Tujuan dari proyek ini adalah:
+The goal of this project is:
 
-- Mengembangkan sistem ringkasan review handphone Samsung berbasis NLP.
-- Mengimplementasikan **FASTopic** sebagai metode topic modelling berbasis **unsupervised learning**.
-- Menghasilkan ringkasan **strength dan weakness** untuk setiap tipe handphone Samsung.
-- Mengevaluasi kualitas topik menggunakan **Coherence Score (c_v)**.
+- Developing a summary system for Samsung phone reviews based on NLP
+- Implementing **FASTopic** as a topic modeling method based on **unsupervised learning**
+- Generating **strength and weakness** summaries for each type of Samsung phone
+- Evaluating topic quality using **Coherence Score (c_v)**
 
 ---
 
 ## 📊 Dataset Information
 
-Dataset pada proyek ini diperoleh melalui proses web scraping menggunakan SimpleScraper dari halaman produk handphone Samsung di Amazon.  
-Data hasil scraping disimpan dalam bentuk CSV dan kemudian melalui tahapan cleaning serta preprocessing sebelum digunakan untuk analisis dan pemodelan.
+The dataset for this project was obtained thru the web scraping process using SimpleScraper from the Samsung smartphone product page on Amazon. The scraped data is stored in CSV format and then goes thru cleaning and preprocessing stages before being used for analysis and modeling.
 
-Dataset berisi kombinasi informasi spesifikasi produk dan ulasan teks pengguna, dengan kolom utama seperti:
+The dataset contains a combination of product specification information and user text reviews, with main columns such as:
 
-- `model_name` -> nama tipe handphone  
-- `price` -> harga produk  
-- `battery` -> kapasitas baterai (mAh)  
-- `ram` -> kapasitas RAM  
-- `storage` -> kapasitas penyimpanan  
-- `cpu_model` -> jenis prosesor  
-- `screen_size` -> ukuran layar  
-- `resolution` -> resolusi layar  
-- `refresh_rate` -> refresh rate  
-- `reviews` -> teks ulasan pengguna  
+- `model_name` -> mobile phone model name
+- `price` -> phone price
+- `battery` -> (mAh)  
+- `ram` -> capacity in GB
+- `storage` -> capacity in GB
+- `cpu_model` -> processor type
+- `screen_size` -> inch
+- `resolution` -> screen resolution (pixels)
+- `refresh_rate` -> refresh rate (Hz)
+- `reviews` -> user's text reviews
 - `ratings` -> rating (1–5)
-- `overall_ratings`
+- `overall_ratings` -> product's overall rating
 
-Karena keterbatasan scraping, jumlah review antar model tidak selalu seimbang. Selain itu, beberapa ulasan masih mengandung noise seperti pembahasan pengiriman atau penjual, sehingga diperlukan tahap preprocessing dan filtering tambahan sebelum modelling.
+Due to scraping limitations, the number of reviews between models is not always balanced. In addition, some reviews still contain noise such as discussions regarding shipping process or seller, so additional preprocessing and filtering stages are needed before modeling.
 
 ---
 
 ## ⚙️ Methodology & Pipeline
 
 ### 1. Data Acquisition
-- Mengambil dataset produk dan reviews handphone Samsung menggunakan metode Scraping pada website E-Commerce Amazon. 
+- Acquired the product dataset and reviews of Samsung smartphones through webscraping (`BeautifulSoup` & `SimpleScraper`) on the Amazon E-Commerce website
 ---
 ### 2. Data Cleaning
-- Menggabungkan dataset hasil scraping BeautifulSoup dengan Simplescraper
-- Imputasi data null
-- Mengubah tipe data (dtypes)
-- Memfilter review produk hanya yang berbahasa Inggris
-- Melakukan validasi data menggunakan Great Expectation
+- Combining BeautifulSoup scraped datasets with Simplescraper
+- Null data imputation
+- Changing data types (dtypes)
+- Filtering product reviews to English only
+- Validating data using Great Expectation
 
 ---
 
 ### 3. Exploratory Data Analysis (EDA)
 
-Tahap EDA dilakukan untuk memahami karakteristik data teks sebelum proses modelling.  
-Beberapa analisis yang dilakukan meliputi:
+The EDA stage was conducted to understand the characteristics of the text data before the modeling process.
+Some of the analyses performed included:
 
-- Distribusi jumlah review untuk setiap tipe handphone Samsung  
-- Distribusi rating pengguna (strength vs weakness)  
-- Analisis ketidakseimbangan jumlah review antar model  
-- Sentence count distribution (panjang kalimat per review)  
-- Word count distribution (jumlah kata per review)  
-- WordCloud sebelum preprocessing untuk melihat noise kata umum (seller, shipping, return, dll)  
-- WordCloud setelah preprocessing untuk melihat kata teknis yang lebih relevan (battery, screen, camera, charge, dll)  
+- Distribution of the number of reviews for each Samsung phone type
+- Distribution of user ratings (strengths vs. weaknesses)
+- Analysis of the imbalance in the number of reviews between models
+- Sentence count distribution (length of sentences per review)
+- Word count distribution (number of words per review)
+- Word Cloud before preprocessing to identify common word noise (seller, shipping, return, etc.)
+- Word Cloud after preprocessing to identify more relevant technical terms (battery, screen, camera, charge, etc.) 
 
 ---
 
 ### 4. Data Filtering
-- Data difilter hanya untuk setiap produk handphone Samsung.
-- Ulasan dibagi berdasarkan rating:
-  - Strength (Kelebihan) -> rating 4 & 5
-  - Weakness (Kelemahan) -> rating 1, 2, & 3
+- Data is filtered for each Samsung mobile phone product only.
+- Reviews are divided by rating:
+  - Strengths -> ratings 4 & 5
+  - Weaknesses -> ratings 1, 2, & 3
 
-> Rating digunakan hanya sebagai **filter data**, bukan sebagai label supervised learning.
+> Ratings are used only as data filters, not as supervised learning labels.
 
 ---
 
 ### 5. Text Preprocessing
 - Case folding
-- Pembersihan teks (URL, emoji, simbol, angka)
+- Removing unnecessary characters (URL, emoji, symbol, numbers)
 - Tokenization
 - Stopword removal
 - Lemmatization
@@ -101,19 +100,20 @@ Beberapa analisis yang dilakukan meliputi:
 ---
 
 ### 6. Topic Modelling with FASTopic
-- FASTopic digunakan untuk melakukan topic modelling secara **unsupervised**.
-- Proses vectorization dilakukan secara implicit di dalam pipeline FASTopic melalui embedding-based text representation.
-- Topic modelling dilakukan secara terpisah untuk:
-  - Review kelebihan (strength)
-  - Review kelemahan (weakness)
+- FASTopic is used to perform unsupervised topic modeling.
+- The vectorization process is performed implicitly within the FASTopic pipeline through embedding-based text representation.
+- Topic modeling is performed separately for:
+  - Strength review
+  - Weakness review
 
 ---
 
 ### 7. Model Evaluation
-- Kualitas topik dievaluasi menggunakan **Coherence Score (c_v)**.
-- Coherence score digunakan untuk:
-  - Mengukur konsistensi semantik antar kata dalam satu topik
-  - Menentukan jumlah topik yang optimal
+- Topic quality is evaluated using the **Coherence Score (c_v)**
+- The coherence score is used to:
+  - Measure semantic consistency between words within a topic
+  - Determine the optimal number of topics
+
 
 ---
 
@@ -149,21 +149,21 @@ Beberapa analisis yang dilakukan meliputi:
 ## 📂 Project Structure
 
 ```text
-├── Deployment/               # Kumpulan file untuk deployment di HuggingFace
-├── Data_Scraped/             # Kumpulan file json hasil scrapping dan script pembersihan
-├── GX/                       # Script validasi data
-├── EDA.ipynb                 # Notebook Explorayoty Data Analysis
-├── modeling.ipynb            # Notebook implementasi FASTopic
-└── README.md                 # Dokumentasi proyek
+├── Deployment/               # Folder for Model Deployment on Hugging Face
+├── Data_Scraped/             # JSON file folder acquired after webscraping and Cleaned csv file
+├── GX/                       # Data validation 
+├── EDA.ipynb                 # Notebook for Explorayoty Data Analysis
+├── modeling.ipynb            # Notebook for FASTopic implementation
+└── README.md                 # Project outline
 ```
 
 ---
 
 ## 📩 Contact Information
 
-Jika Anda memiliki pertanyaan mengenai proyek ini atau ingin berkolaborasi, silakan hubungi tim kami:
+If you have any questions regarding this project or would like to collaborate, please contact our team:
 
-| Nama Anggota | Kontak | GitHub | LinkedIn|
+| Name | Contact | GitHub | LinkedIn|
 | :--- | :--- | :--- | :--- |
 | **Septa Fariza Mahandani** |septafariza@gmail.com | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Septafm15) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/septa-fariza-mahandani-54806b117/) |
 | **Daniel Christopher Miarsa** | danielmiarsa@gmail.com | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Daniel-M2) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/daniel-cm21/) |
